@@ -1,0 +1,65 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { supabase, type Profile } from './supabase';
+
+type AuthState = {
+  ready: boolean;
+  session: Session | null;
+  profile: Profile | null;
+  refreshProfile: () => Promise<void>;
+  signOut: () => Promise<void>;
+};
+
+const Ctx = createContext<AuthState>({ ready: true, session: null, profile: null, refreshProfile: async () => {}, signOut: async () => {} });
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [ready, setReady] = useState(!supabase);
+  const [session, setSession] = useState<Session | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  const loadProfile = useCallback(async (s: Session | null) => {
+    if (!supabase || !s) {
+      setProfile(null);
+      return;
+    }
+    const { data } = await supabase.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
+    setProfile((data as Profile) ?? null);
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!alive) return;
+      setSession(data.session);
+      await loadProfile(data.session);
+      if (alive) setReady(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_ev, s) => {
+      setSession(s);
+      // în afara callback-ului, ca să nu blocăm clientul Supabase
+      setTimeout(() => loadProfile(s), 0);
+    });
+    return () => {
+      alive = false;
+      sub.subscription.unsubscribe();
+    };
+  }, [loadProfile]);
+
+  const value: AuthState = {
+    ready,
+    session,
+    profile,
+    refreshProfile: () => loadProfile(session),
+    signOut: async () => {
+      await supabase?.auth.signOut();
+      setProfile(null);
+    },
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export const useAuth = () => useContext(Ctx);
+
+export const isApprovedStudent = (p: Profile | null) => p?.status === 'approved';
+export const isTeacher = (p: Profile | null) => p?.role === 'teacher' && p.status === 'approved';

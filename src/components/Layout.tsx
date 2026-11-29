@@ -6,11 +6,15 @@ import { useLastChoice, useStored } from '../lib/storage';
 import { levelKey } from '../data/curriculum';
 import type { ProfileId } from '../data/types';
 import { useReveal } from './useReveal';
+import { ACCOUNTS_READY } from '../config';
+import { useAuth } from '../lib/auth';
 
 export function Layout({ children }: { children: ReactNode }) {
   useReveal();
   const [theme, setTheme] = useStored<'auto' | 'light' | 'dark'>('mate.theme', 'auto');
   const [choice] = useLastChoice();
+  const { profile } = useAuth();
+
   useEffect(() => {
     if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', theme);
@@ -32,6 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <NavLink to="/" end>Acasă</NavLink>
             <NavLink to={materieHref}>Materie</NavLink>
             <NavLink to="/exercitii">Exerciții</NavLink>
+            {ACCOUNTS_READY && <NavLink to={profile?.role === 'teacher' ? '/profesor' : '/cont'} className="nav-account">{profile ? `👤 ${profile.full_name}` : 'Intră în cont'}</NavLink>}
           </nav>
           <button className="icon-btn" onClick={() => setTheme(nextTheme)} aria-label="Schimbă tema" title={`Temă: ${theme === 'auto' ? 'automată' : theme === 'dark' ? 'întunecată' : 'luminoasă'}`}>
             {theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🌓'}
@@ -52,6 +57,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <NavLink to="/" end><span>🏠</span>Acasă</NavLink>
         <NavLink to={materieHref}><span>📚</span>Materie</NavLink>
         <NavLink to="/exercitii"><span>🎯</span>Exerciții</NavLink>
+        {ACCOUNTS_READY && <NavLink to={profile?.role === 'teacher' ? '/profesor' : '/cont'}><span>👤</span>{profile?.role === 'teacher' ? 'Panou' : 'Cont'}</NavLink>}
       </nav>
     </div>
   );

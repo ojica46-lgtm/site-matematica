@@ -6,6 +6,8 @@ import { useStored } from '../lib/storage';
 import { RichText } from './RichText';
 import { Math as TeX } from './Math';
 import { frac, toDecimalString } from '../lib/num';
+import { ACCOUNTS_READY } from '../config';
+import { OnlineTestPanel, useOpenTest } from './OnlineTest';
 
 export type ActiveTest = TestSpec & { title: string; startedAt: string };
 export type DoneTest = { code: string; title: string; startedAt: string; finishedAt: string };
@@ -28,8 +30,22 @@ const fmtDate = (iso: string) => {
   }
 };
 
-/** Tab-ul de test: 10 exerciții de lucrat pe foaie. Testul rămâne același până la „Finalizează”. */
-export function TestPanel({ level, lesson }: { level: string; lesson: { id: string; title: string; generator?: string } | null }) {
+type PanelProps = { level: string; lesson: { id: string; title: string; generator?: string } | null };
+
+/** Cu conturi: testul e în baza de date. Fără: rămâne în browser (varianta veche). */
+export function TestPanel(props: PanelProps) {
+  return ACCOUNTS_READY ? <OnlineTestPanel {...props} /> : <LocalTestPanel {...props} />;
+}
+
+/** Titlul testului deschis (dacă există), pentru bannerul „ai un test început”. */
+export function useCurrentTestTitle(): string | null {
+  const [local] = useActiveTest();
+  const { test } = useOpenTest();
+  return ACCOUNTS_READY ? test?.title ?? null : local?.title ?? null;
+}
+
+/** Tab-ul de test (fără conturi): 10 exerciții de lucrat pe foaie. Testul rămâne același până la „Finalizează”. */
+function LocalTestPanel({ level, lesson }: { level: string; lesson: { id: string; title: string; generator?: string } | null }) {
   const [active, setActive] = useActiveTest();
   const [history, setHistory] = useTestHistory();
   const [dif, setDif] = useState<TestDifficulty>('mix');

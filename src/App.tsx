@@ -7,9 +7,12 @@ import { LessonPage } from './pages/LessonPage';
 import { ExercisesPage } from './pages/ExercisesPage';
 import { NotFound } from './pages/NotFound';
 import { TeacherPage } from './pages/TeacherPage';
+import { AccountPage } from './pages/AccountPage';
+import { AuthProvider } from './lib/auth';
 
 export function App() {
   return (
+    <AuthProvider>
     <Layout>
       <AuthGate>
         <Routes>
@@ -18,9 +21,11 @@ export function App() {
           <Route path="/clasa/:level/:lessonId" element={<LessonPage />} />
           <Route path="/exercitii" element={<ExercisesPage />} />
           <Route path="/profesor" element={<TeacherPage />} />
+          <Route path="/cont" element={<AccountPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AuthGate>
     </Layout>
+    </AuthProvider>
   );
 }

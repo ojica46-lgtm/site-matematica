@@ -7,7 +7,7 @@ import { getGenerator } from '../exercises';
 import { makeRng, randomSeed } from '../lib/rng';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { useLastChoice } from '../lib/storage';
-import { TestPanel, useActiveTest } from '../components/TestPanel';
+import { TestPanel, useCurrentTestTitle } from '../components/TestPanel';
 
 export function ExercisesPage() {
   const [params, setParams] = useSearchParams();
@@ -22,7 +22,8 @@ export function ExercisesPage() {
   const lesson = lessons.find((l) => l.id === lessonId) ?? null;
   const diff = (Number(params.get('dif')) || 1) as Difficulty;
   const mode = params.get('mod') === 'test' ? 'test' : 'practice';
-  const [active] = useActiveTest();
+  const activeTitle = useCurrentTestTitle();
+  const active = activeTitle ? { title: activeTitle } : null;
 
   const [seed, setSeed] = useState(randomSeed);
   const [count, setCount] = useState(1);

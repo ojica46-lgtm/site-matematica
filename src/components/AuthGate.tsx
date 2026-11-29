@@ -1,9 +1,15 @@
 import type { ReactNode } from 'react';
-import { AUTH_ENABLED } from '../config';
+import { useLocation } from 'react-router-dom';
+import { ACCOUNTS_READY, GATE_WHOLE_SITE } from '../config';
+import { useAuth } from '../lib/auth';
+import { AccountPage } from '../pages/AccountPage';
 
-/** Punct unic de control al accesului. Acum lasă pe toată lumea să intre. */
+/** Dacă GATE_WHOLE_SITE e activ, fără cont aprobat se vede doar pagina de cont. */
 export function AuthGate({ children }: { children: ReactNode }) {
-  if (!AUTH_ENABLED) return <>{children}</>;
-  // TODO: verificare cont aprobat de profesoară
-  return <>{children}</>;
+  const { ready, profile } = useAuth();
+  const { pathname } = useLocation();
+  if (!ACCOUNTS_READY || !GATE_WHOLE_SITE || pathname === '/cont') return <>{children}</>;
+  if (!ready) return null;
+  if (profile?.status === 'approved') return <>{children}</>;
+  return <AccountPage />;
 }
