@@ -53,7 +53,7 @@ export function roError(e: unknown): string {
   if (/invalid login credentials/i.test(m)) return 'Nume de utilizator sau parolă greșite.';
   if (/already registered|already exists/i.test(m)) return 'Există deja un cont cu acest nume de utilizator.';
   if (/password should be at least/i.test(m)) return 'Parola trebuie să aibă cel puțin 6 caractere.';
-  if (/invalid.*email|email.*invalid/i.test(m)) return 'Numele de utilizator poate conține doar litere, cifre, punct și cratimă.';
+  if (/invalid.*email|email.*invalid/i.test(m)) return `Serverul nu a acceptat numele de utilizator. (${m})`;
   if (/rate limit|too many/i.test(m)) return 'Prea multe încercări. Mai încearcă peste câteva minute.';
   if (/failed to fetch|network/i.test(m)) return 'Nu mă pot conecta la server. Verifică internetul.';
   if (/tests_one_active|duplicate key/i.test(m)) return 'Ai deja un test deschis. Termină-l pe acela întâi.';

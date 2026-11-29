@@ -3,9 +3,9 @@
 -- Poate fi rulat din nou fără probleme (este idempotent).
 
 -- Contul profesoarei: numele de utilizator brim.alexandra (se face din formularul „Cere acces”).
--- Numele de utilizator fără „@” devin automat <nume>@elevi.matecuprofbrim.ro.
+-- Numele de utilizator fără „@” devin automat <nume>@ojica46-lgtm.github.io (adresă internă, nu se trimit emailuri).
 create or replace function public.teacher_email() returns text
-language sql immutable as $$ select lower('brim.alexandra@elevi.matecuprofbrim.ro') $$;
+language sql immutable as $$ select lower('brim.alexandra@ojica46-lgtm.github.io') $$;
 
 create extension if not exists pgcrypto with schema extensions;
 
