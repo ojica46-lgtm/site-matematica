@@ -157,6 +157,7 @@ function Dashboard() {
         </div>
       )}
       {p.role === 'student' && p.status === 'approved' && <MyTests />}
+      <ChangePassword />
     </div>
   );
 }
@@ -188,6 +189,55 @@ function MyTests() {
             </li>
           ))}
         </ul>
+      )}
+    </div>
+  );
+}
+
+function ChangePassword() {
+  const [open, setOpen] = useState(false);
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setErr('');
+    setMsg('');
+    if (pw.length < 6) return setErr('Parola trebuie să aibă cel puțin 6 caractere.');
+    if (pw !== pw2) return setErr('Parolele nu coincid.');
+    setBusy(true);
+    const { error } = await supabase!.auth.updateUser({ password: pw });
+    setBusy(false);
+    if (error) return setErr(roError(error));
+    setMsg('Parola a fost schimbată. De acum intri cu parola nouă.');
+    setPw('');
+    setPw2('');
+    setOpen(false);
+  };
+  return (
+    <div className="change-pw">
+      {msg && <p className="test-info">{msg}</p>}
+      {!open ? (
+        <button className="link-btn" onClick={() => setOpen(true)}>🔑 Schimbă parola</button>
+      ) : (
+        <form className="auth-form ex-card" onSubmit={submit}>
+          <h3>Schimbă parola</h3>
+          <label className="field">
+            <span className="field-label">Parola nouă (minim 6 caractere)</span>
+            <input className="input" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" required />
+          </label>
+          <label className="field">
+            <span className="field-label">Repetă parola nouă</span>
+            <input className="input" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" required />
+          </label>
+          {err && <p className="bad">{err}</p>}
+          <div className="row-buttons">
+            <button className="btn btn-primary" disabled={busy}>{busy ? 'Se salvează…' : 'Salvează parola'}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>Renunță</button>
+          </div>
+        </form>
       )}
     </div>
   );
