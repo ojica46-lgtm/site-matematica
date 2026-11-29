@@ -5,11 +5,12 @@ import { clasa7 } from './clasa7';
 import { clasa8 } from './clasa8';
 import { clasa9m1, clasa9m2, clasa9m3, clasa9m4 } from './clasa9';
 import { clasa10m1, clasa10m2, clasa10m3, clasa10m4 } from './clasa10';
+import { clasa11m1, clasa11m2, clasa11m3, clasa11m4 } from './clasa11';
 import { profilesFor } from './profiles';
 
 export const GRADES = [5, 6, 7, 8, 9, 10, 11, 12];
 
-export const LEVELS: Level[] = [clasa5, clasa6, clasa7, clasa8, clasa9m1, clasa9m2, clasa9m3, clasa9m4, clasa10m1, clasa10m2, clasa10m3, clasa10m4];
+export const LEVELS: Level[] = [clasa5, clasa6, clasa7, clasa8, clasa9m1, clasa9m2, clasa9m3, clasa9m4, clasa10m1, clasa10m2, clasa10m3, clasa10m4, clasa11m1, clasa11m2, clasa11m3, clasa11m4];
 
 export function getLevel(grade: number, profile: ProfileId): Level {
   const found = LEVELS.find((l) => l.grade === grade && l.profile === profile);
