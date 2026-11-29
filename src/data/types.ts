@@ -14,6 +14,8 @@ export type LessonRef = {
   title: string;
   /** id-ul generatorului de exerciții (dacă există) */
   generator?: string;
+  /** teoria luată din alt fișier: "folder/id" (ex. "liceu/progresii"), pentru lecții comune mai multor profile */
+  src?: string;
 };
 
 export type Chapter = {

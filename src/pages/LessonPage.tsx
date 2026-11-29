@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { findLesson, getLevel, parseLevelKey } from '../data/curriculum';
-import { contentFolder, getLessonContent } from '../lib/content';
+import { getLessonBySource, lessonSource } from '../lib/content';
 import { LessonBlocks } from '../components/LessonBlocks';
 import { RichText } from '../components/RichText';
 import { useLessonProgress } from '../lib/storage';
@@ -27,7 +27,7 @@ export function LessonPage() {
   const level = getLevel(parsed.grade, parsed.profile);
   const found = findLesson(level, lessonId);
   if (!found) return <NotFound />;
-  const content = getLessonContent(contentFolder(parsed.grade, parsed.profile), lessonId);
+  const content = getLessonBySource(lessonSource(parsed.grade, parsed.profile, found.lesson));
   const toc = content?.blocks.filter((b) => b.t === 'h2') ?? [];
   const doneKey = `${key}/${lessonId}`;
   const done = isDone(doneKey);

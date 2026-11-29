@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import katex from 'katex';
 import { parseLesson, type Block } from '../src/lib/lessonParser';
-import { clasa5 } from '../src/data/clasa5';
+import { LEVELS } from '../src/data/curriculum';
+import { contentFolder } from '../src/lib/content';
 import { fixDecimalComma } from '../src/components/Math';
 
 const WIDGETS = ['rotunjire', 'impartire', 'puteri', 'baza2', 'divizibilitate', 'ciur', 'fractie', 'echivalente', 'zecimal', 'procente', 'unghi', 'simetric', 'dreptunghi', 'axe', 'unitati', 'drepte', 'grafic'];
@@ -22,11 +23,12 @@ const maths = (blocks: Block[]): string[] =>
 const widgets = (blocks: Block[]): string[] =>
   blocks.flatMap((b) => (b.t === 'widget' ? [b.name] : b.t === 'box' ? widgets(b.body) : []));
 
-describe('teoria clasei a V-a', () => {
-  for (const ch of clasa5.chapters)
+for (const lv of LEVELS)
+describe(`teoria ${lv.grade} ${lv.profile}`, () => {
+  for (const ch of lv.chapters)
     for (const l of ch.lessons) {
       it(l.id, () => {
-        const path = `src/content/clasa-5/${l.id}.md`;
+        const path = `src/content/${l.src ?? `${contentFolder(lv.grade, lv.profile)}/${l.id}`}.md`;
         expect(existsSync(path), `lipsește ${path}`).toBe(true);
         const p = parseLesson(readFileSync(path, 'utf8'));
         expect(p.meta.summary, 'lipsește summary').toBeTruthy();

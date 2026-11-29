@@ -15,7 +15,9 @@ export function ExercisesPage() {
   const key = params.get('clasa') ?? (choice ? levelKey(choice.grade, choice.profile as never) : '5');
   const parsed = parseLevelKey(key) ?? { grade: 5, profile: 'gimnaziu' as const };
   const level = getLevel(parsed.grade, parsed.profile);
-  const lessons = level.chapters.flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c })));
+  // Doar lecțiile care au generator de exerciții.
+  const exChapters = level.chapters.map((c) => ({ ...c, lessons: c.lessons.filter((l) => l.generator) })).filter((c) => c.lessons.length > 0);
+  const lessons = exChapters.flatMap((c) => c.lessons.map((l) => ({ ...l, chapter: c })));
   const lessonId = params.get('lectie') ?? '';
   const lesson = lessons.find((l) => l.id === lessonId) ?? null;
   const diff = (Number(params.get('dif')) || 1) as Difficulty;
@@ -76,7 +78,7 @@ export function ExercisesPage() {
           <span className="field-label">Lecția</span>
           <select className="input" value={lessonId} onChange={(e) => update({ lectie: e.target.value || null })}>
             <option value="">Alege lecția…</option>
-            {level.chapters.map((c) => (
+            {exChapters.map((c) => (
               <optgroup key={c.id} label={c.title}>
                 {c.lessons.map((l) => (
                   <option key={l.id} value={l.id}>{l.title}</option>
@@ -117,9 +119,11 @@ export function ExercisesPage() {
         </div>
       )}
 
-      {!lesson ? (
+      {exChapters.length === 0 ? (
+        <p className="muted">Exercițiile pentru această clasă vin în curând. Până atunci, teoria este disponibilă la Materie.</p>
+      ) : !lesson ? (
         <div className="lesson-picker">
-          {level.chapters.map((c) => (
+          {exChapters.map((c) => (
             <div key={c.id} className="mini-chapter" style={{ ['--accent' as string]: c.color }}>
               <h3>{c.icon} {c.title}</h3>
               <div className="mini-lessons">
