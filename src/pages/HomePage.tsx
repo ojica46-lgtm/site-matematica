@@ -52,8 +52,7 @@ export function HomePage() {
 
       <section className="container picker" id="alege">
         <div className="step-title">
-          <span className="step-num">1</span>
-          <h2>În ce clasă ești?</h2>
+          <h2>Alege clasa în care ești:</h2>
         </div>
         <div className="grade-groups">
           {[
@@ -81,7 +80,6 @@ export function HomePage() {
         {grade !== null && isHighSchool(grade) && (
           <div className="profile-step pop-in">
             <div className="step-title">
-              <span className="step-num">2</span>
               <h2>Ce matematică faci?</h2>
             </div>
             <div className="profile-grid">

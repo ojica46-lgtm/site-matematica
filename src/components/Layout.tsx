@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { SITE } from '../config';
+import { DESIGN_PICKER, SITE } from '../config';
+import { DesignPicker } from './DesignPicker';
 import { useLastChoice, useStored } from '../lib/storage';
 import { levelKey } from '../data/curriculum';
 import type { ProfileId } from '../data/types';
@@ -46,6 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <p className="muted small">Conținut aliniat la programa școlară de matematică în vigoare.</p>
         </div>
       </footer>
+      {DESIGN_PICKER && <DesignPicker />}
       <nav className="bottomnav" aria-label="Navigare">
         <NavLink to="/" end><span>🏠</span>Acasă</NavLink>
         <NavLink to={materieHref}><span>📚</span>Materie</NavLink>

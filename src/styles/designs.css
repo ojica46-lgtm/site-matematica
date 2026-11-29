@@ -1,0 +1,125 @@
+/* Variante de design pentru alegere. Se activează cu <html data-design="...">.
+   Varianta implicită (fără atribut) este designul actual. */
+:root { --font-head: var(--font); }
+h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family: var(--font-head); }
+
+/* ================= 1. CAIET (foaie de matematică cu pătrățele) ================= */
+:root[data-design='caiet'] {
+  --bg: #fbfcff; --bg2: #ffffff; --surface: #ffffff; --surface2: #f2f5fc;
+  --text: #1b2440; --muted: #5b6585; --line: #d4dcf0;
+  --primary: #1f4fd1; --primary2: #1f4fd1; --primary-soft: #e6edff; --accent: #1f4fd1;
+  --margin-red: #e2574c;
+  --shadow: 3px 3px 0 #d4dcf0; --shadow-lg: 5px 5px 0 #c3cde8;
+  --radius: 6px;
+  --font-head: 'Kalam', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+[data-design='caiet'] body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, transparent 34px, var(--margin-red) 34px, var(--margin-red) 36px, transparent 36px),
+    linear-gradient(#dde5f6 1px, transparent 1px),
+    linear-gradient(90deg, #dde5f6 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px, 22px 22px;
+  background-attachment: fixed;
+}
+[data-design='caiet'] .hero { background: none; }
+[data-design='caiet'] .grad-text { background: none; color: var(--margin-red); text-decoration: underline wavy var(--margin-red); text-underline-offset: 6px; }
+[data-design='caiet'] .btn-primary, [data-design='caiet'] .brand-logo { background: var(--primary); box-shadow: 3px 3px 0 #10307f; }
+[data-design='caiet'] .grade-card, [data-design='caiet'] .chapter, [data-design='caiet'] .box, [data-design='caiet'] .profile-card { border: 1.5px solid #b9c6e6; }
+[data-design='caiet'] .grade-card:nth-child(odd) { transform: rotate(-1.2deg); }
+[data-design='caiet'] .grade-card:nth-child(even) { transform: rotate(1deg); }
+[data-design='caiet'] .grade-card:hover { transform: rotate(0) translateY(-3px); }
+[data-design='caiet'] .topbar { background: #ffffffee; }
+[data-design='caiet'] .floaters span { color: var(--primary); font-family: var(--font-head); opacity: 0.16; }
+[data-design='caiet'] h1, [data-design='caiet'] h2 { font-weight: 700; }
+
+/* ================= 2. TABLĂ (tabla verde cu cretă) ================= */
+:root[data-design='tabla'] {
+  --bg: #1e3a2f; --bg2: #24443a; --surface: #264a3e; --surface2: #2e5649;
+  --text: #f3f1e7; --muted: #b9c9bd; --line: #3e6a5b;
+  --primary: #ffd85a; --primary2: #ffbf3c; --primary-soft: #3b5a3e; --accent: #ffd85a;
+  --ok: #8ef0a8; --ok-soft: #22503a; --bad: #ff9b8f; --bad-soft: #573530; --warn: #ffd85a; --warn-soft: #4a4a2c;
+  --shadow: 0 2px 0 rgba(0,0,0,0.25); --shadow-lg: 0 10px 30px rgba(0,0,0,0.4);
+  --radius: 10px;
+  --font-head: 'Gochi Hand', 'Comic Sans MS', cursive;
+  color-scheme: dark;
+}
+[data-design='tabla'] body {
+  background-color: var(--bg);
+  background-image: radial-gradient(1200px 600px at 20% 0%, #2a4d40 0%, transparent 70%), radial-gradient(900px 500px at 100% 100%, #183028 0%, transparent 70%);
+  background-attachment: fixed;
+}
+[data-design='tabla'] .hero { background: none; }
+[data-design='tabla'] .topbar { background: #1a332aee; border-bottom: 6px solid #6b4a2b; }
+[data-design='tabla'] .grad-text { background: none; color: var(--primary); }
+[data-design='tabla'] .btn-primary, [data-design='tabla'] .brand-logo { background: var(--primary); color: #1e3a2f; box-shadow: none; }
+[data-design='tabla'] .chip.active { color: #1e3a2f; }
+[data-design='tabla'] .grade-card, [data-design='tabla'] .chapter, [data-design='tabla'] .box, [data-design='tabla'] .profile-card { border: 2px dashed #6f9a89; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+[data-design='tabla'] .grade-roman { color: #fff; font-weight: 400; font-size: clamp(30px, 7vw, 44px); }
+[data-design='tabla'] h1, [data-design='tabla'] h2, [data-design='tabla'] h3 { font-weight: 400; letter-spacing: 0.01em; }
+[data-design='tabla'] .floaters span { color: #ffffff; opacity: 0.12; font-family: var(--font-head); font-weight: 400; }
+[data-design='tabla'] .step-num { color: #1e3a2f; }
+
+/* ================= 3. JOACĂ (culori vii, contururi groase) ================= */
+:root[data-design='joaca'] {
+  --bg: #fff8ec; --bg2: #ffffff; --surface: #ffffff; --surface2: #fff1d6;
+  --text: #121212; --muted: #4a4a4a; --line: #121212;
+  --primary: #ff5d73; --primary2: #ff5d73; --primary-soft: #ffe1e6; --accent: #ff5d73;
+  --yellow: #ffd23f; --teal: #2ec4b6;
+  --shadow: 4px 4px 0 #121212; --shadow-lg: 6px 6px 0 #121212;
+  --radius: 14px;
+  --font-head: 'Fredoka', 'Nunito', sans-serif;
+  color-scheme: light;
+}
+[data-design='joaca'] .hero { background: var(--yellow); border-bottom: 3px solid #121212; }
+[data-design='joaca'] .hero-sub { color: #2a2a2a; }
+[data-design='joaca'] .grad-text { background: #121212; color: var(--yellow); padding: 0 10px; border-radius: 10px; -webkit-background-clip: border-box; background-clip: border-box; }
+[data-design='joaca'] .pill { border: 2.5px solid #121212; box-shadow: 3px 3px 0 #121212; }
+[data-design='joaca'] .btn-primary, [data-design='joaca'] .brand-logo { background: var(--primary); color: #121212; border: 2.5px solid #121212; box-shadow: 4px 4px 0 #121212; }
+[data-design='joaca'] .grade-card, [data-design='joaca'] .chapter, [data-design='joaca'] .box, [data-design='joaca'] .profile-card, [data-design='joaca'] .icon-btn { border: 2.5px solid #121212; }
+[data-design='joaca'] .grade-grid .grade-card:nth-child(4n+1) { background: #ffe1e6; }
+[data-design='joaca'] .grade-grid .grade-card:nth-child(4n+2) { background: #d4f5f1; }
+[data-design='joaca'] .grade-grid .grade-card:nth-child(4n+3) { background: #fff1c2; }
+[data-design='joaca'] .grade-grid .grade-card:nth-child(4n+4) { background: #e5e0ff; }
+[data-design='joaca'] .grade-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #121212; }
+[data-design='joaca'] .topbar { background: #fff8ec; border-bottom: 3px solid #121212; }
+[data-design='joaca'] .floaters span { color: #121212; opacity: 0.18; }
+[data-design='joaca'] h1, [data-design='joaca'] h2 { font-weight: 700; }
+[data-design='joaca'] .chip { border: 2px solid #121212; }
+
+/* ================= 4. CURAT (minimalist) ================= */
+:root[data-design='curat'] {
+  --bg: #ffffff; --bg2: #ffffff; --surface: #ffffff; --surface2: #f5f7fa;
+  --text: #0f172a; --muted: #5a6474; --line: #e5e8ee;
+  --primary: #2563eb; --primary2: #2563eb; --primary-soft: #eef3ff; --accent: #2563eb;
+  --shadow: none; --shadow-lg: 0 8px 30px rgba(15, 23, 42, 0.08);
+  --radius: 10px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Space Grotesk', 'Inter', sans-serif;
+  color-scheme: light;
+}
+[data-design='curat'] .hero { background: none; text-align: left; padding-top: 44px; }
+[data-design='curat'] .hero-inner { text-align: left; margin-left: auto; margin-right: auto; }
+[data-design='curat'] .hero-sub { margin-left: 0; }
+[data-design='curat'] .floaters { display: none; }
+[data-design='curat'] .grad-text { background: none; color: var(--primary); }
+[data-design='curat'] .pill { box-shadow: none; background: var(--surface2); border: 0; }
+[data-design='curat'] .btn-primary, [data-design='curat'] .brand-logo { background: var(--text); box-shadow: none; }
+[data-design='curat'] .continue { animation: none; }
+[data-design='curat'] h1, [data-design='curat'] h2, [data-design='curat'] h3 { font-weight: 700; letter-spacing: -0.02em; }
+[data-design='curat'] .grade-card { aspect-ratio: auto; padding: 18px 0; border-width: 1px; }
+[data-design='curat'] .grade-card:hover { transform: none; }
+[data-design='curat'] .grade-roman { font-weight: 600; }
+[data-design='curat'] .chapter { border-top-width: 1px; border-left: 4px solid var(--accent); }
+
+/* ================= selector de design (doar pentru alegere) ================= */
+.design-picker {
+  position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 70;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.design-picker-toggle { border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 800; background: #111; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.3); cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 14px; }
+.design-picker-list { background: #fff; color: #111; border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: grid; gap: 2px; min-width: 190px; }
+.design-picker-list button { border: 0; background: none; text-align: left; padding: 10px 12px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 15px; color: #111; }
+.design-picker-list button.on { background: #eef0ff; color: #3b2fd1; }
+@media (min-width: 721px) { .design-picker { bottom: 20px; } }

@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import 'katex/dist/katex.min.css';
 import './styles/app.css';
+import './styles/designs.css';
+import { applyStoredDesign } from './components/DesignPicker';
+
+applyStoredDesign();
 import { App } from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
