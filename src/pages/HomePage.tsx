@@ -97,20 +97,6 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="container features">
-        {[
-          { i: '📖', t: 'Teorie pe înțeles', d: 'Definiții, reguli și exemple rezolvate, pe lecții, exact ca la școală.' },
-          { i: '🕹️', t: 'Interactiv', d: 'Glisezi, rotești, apeși: vezi cu ochii tăi cum funcționează matematica.' },
-          { i: '🎯', t: 'Exerciții infinite', d: 'Alegi lecția și dificultatea, iar site-ul îți generează exerciții noi de fiecare dată.' },
-          { i: '✅', t: 'Verificare pe loc', d: 'Afli imediat dacă ai răspuns corect și poți vedea rezolvarea pas cu pas.' },
-        ].map((f) => (
-          <div key={f.t} className="feature reveal">
-            <span className="feature-icon">{f.i}</span>
-            <h3>{f.t}</h3>
-            <p>{f.d}</p>
-          </div>
-        ))}
-      </section>
     </>
   );
 }
