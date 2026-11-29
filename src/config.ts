@@ -8,8 +8,8 @@ export const SITE = {
 
 // Conturi (Supabase). Cheia „publishable” / „anon” este publică prin natura ei: poate sta în site.
 // Accesul la date este controlat de regulile din supabase/schema.sql, nu de cheie.
-export const SUPABASE_URL = '';
-export const SUPABASE_KEY = '';
+export const SUPABASE_URL = 'https://qogtfmuflajirwfowtpd.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_mNeoxpa5EmitceLRcbNVfA_Abm5hxGQ';
 export const ACCOUNTS_READY = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 /** Numele de utilizator fără „@” devin adrese de forma <nume>@USERNAME_DOMAIN (nu se trimit emailuri). */
