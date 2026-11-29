@@ -2,11 +2,12 @@ import type { Level, ProfileId } from './types';
 import { clasa5 } from './clasa5';
 import { clasa6 } from './clasa6';
 import { clasa7 } from './clasa7';
+import { clasa8 } from './clasa8';
 import { profilesFor } from './profiles';
 
 export const GRADES = [5, 6, 7, 8, 9, 10, 11, 12];
 
-export const LEVELS: Level[] = [clasa5, clasa6, clasa7];
+export const LEVELS: Level[] = [clasa5, clasa6, clasa7, clasa8];
 
 export function getLevel(grade: number, profile: ProfileId): Level {
   const found = LEVELS.find((l) => l.grade === grade && l.profile === profile);

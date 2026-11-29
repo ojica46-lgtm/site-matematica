@@ -38,6 +38,7 @@ describe(`teoria ${lv.grade} ${lv.profile}`, () => {
           expect(dollars % 2, `$ neîmperecheat în: ${t}`).toBe(0);
           for (const m of t.matchAll(/\$([^$]+)\$/g)) katex.renderToString(fixDecimalComma(m[1]), { throwOnError: true, strict: false });
           expect(t).not.toMatch(/:::|\?\?\?/);
+          expect(t.replace(/\$[^$]*\$/g, ''), `backslash în afara formulelor: ${t}`).not.toMatch(/\\/);
         }
         for (const m of maths(p.blocks)) katex.renderToString(fixDecimalComma(m), { throwOnError: true, strict: false, displayMode: true });
         for (const w of widgets(p.blocks)) expect(WIDGETS).toContain(w);
