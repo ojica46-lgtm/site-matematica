@@ -1,7 +1,7 @@
 import type { Chapter, Level, LessonRef } from './types';
 import { S } from './clasa9';
 
-// Clasa a XI-a, după programele școlare în vigoare pentru fiecare profil (OMECI nr. 5099/2009 și OMEC nr. 3252/2006).
+// Clasa a XI-a, după programele școlare în vigoare pentru fiecare profil.
 // Teoria este comună profilelor și se află în src/content/liceu/<id>.md.
 const PROGRAMA_XI = 'Programa școlară pentru matematică, clasa a XI-a (programele în vigoare pentru fiecare profil)';
 
