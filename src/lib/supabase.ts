@@ -10,6 +10,7 @@ export type Profile = {
   id: string;
   full_name: string;
   school_class: string;
+  username: string;
   role: 'student' | 'teacher';
   status: 'pending' | 'approved' | 'rejected';
   created_at: string;

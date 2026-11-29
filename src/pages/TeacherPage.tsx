@@ -47,7 +47,7 @@ export function TeacherPage() {
   );
 }
 
-type TestWithStudent = TestRow & { profiles: Pick<Profile, 'full_name' | 'school_class'> | null };
+type TestWithStudent = TestRow & { profiles: Pick<Profile, 'full_name' | 'username'> | null };
 
 function SubmittedTests() {
   const [tests, setTests] = useState<TestWithStudent[] | null>(null);
@@ -58,7 +58,7 @@ function SubmittedTests() {
   const load = useCallback(async () => {
     const { data, error } = await supabase!
       .from('tests')
-      .select('*, profiles(full_name, school_class)')
+      .select('*, profiles(full_name, username)')
       .not('finished_at', 'is', null)
       .order('finished_at', { ascending: false })
       .limit(200);
@@ -88,7 +88,7 @@ function SubmittedTests() {
             <li key={t.id}>
               <button className="teacher-row" onClick={() => setOpenId(t.id)}>
                 <span className="tr-main">
-                  <b>{t.profiles?.full_name ?? 'Elev'}</b> <span className="muted small">· {t.profiles?.school_class}</span>
+                  <b>{t.profiles?.full_name ?? 'Elev'}</b> <span className="muted small">· {t.profiles?.username}</span>
                   <span className="tr-sub">{t.title} · {t.photos.length} poze · {fmtDate(t.finished_at!)}</span>
                 </span>
                 {t.grade ? <span className="grade-badge">Nota {t.grade}</span> : <span className="tag-new">nou</span>}
@@ -132,7 +132,7 @@ function TestReview({ test, onBack, onSaved }: { test: TestWithStudent; onBack: 
       <button className="link-btn" onClick={onBack}>← înapoi la listă</button>
       <div className="test-head">
         <div>
-          <div className="ex-num">{test.profiles?.full_name} · clasa {test.profiles?.school_class}</div>
+          <div className="ex-num">{test.profiles?.full_name} · {test.profiles?.username}</div>
           <h2>{test.title}</h2>
           <p className="muted small">Început {fmtDate(test.started_at)} · trimis {fmtDate(test.finished_at!)}</p>
         </div>
@@ -175,7 +175,7 @@ function Students() {
   const [msg, setMsg] = useState('');
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase!.from('profiles').select('*').eq('role', 'student').order('school_class').order('full_name');
+    const { data, error } = await supabase!.from('profiles').select('*').eq('role', 'student').order('username');
     if (error) setErr(roError(error));
     setList((data as Profile[]) ?? []);
   }, []);
@@ -202,7 +202,7 @@ function Students() {
 
   const row = (p: Profile, actions: ReactNode) => (
     <li key={p.id} className="student-row">
-      <span className="tr-main"><b>{p.full_name}</b> <span className="muted small">· clasa {p.school_class || '—'} · din {fmtDate(p.created_at)}</span></span>
+      <span className="tr-main"><b>{p.full_name}</b> <span className="muted small">· utilizator <b>{p.username}</b> · cerere din {fmtDate(p.created_at)}</span></span>
       <span className="row-buttons">{actions}</span>
       {pwFor === p.id && (
         <span className="pw-row">
@@ -217,7 +217,7 @@ function Students() {
     <div className="students">
       {err && <p className="bad">{err}</p>}
       {msg && <p className="test-info">{msg}</p>}
-      <h3>Așteaptă aprobarea ({pending.length})</h3>
+      <h3>Cereri de acces ({pending.length})</h3>
       {pending.length === 0 ? <p className="muted">Niciun cont nou.</p> : (
         <ul className="teacher-list">
           {pending.map((p) => row(p, <>

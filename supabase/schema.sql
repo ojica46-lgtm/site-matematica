@@ -11,6 +11,7 @@ create extension if not exists pgcrypto with schema extensions;
 
 -- ───────────── Profiluri ─────────────
 create table if not exists public.profiles (
+  username text not null default '',
   id uuid primary key references auth.users on delete cascade,
   full_name text not null,
   school_class text not null default '',
@@ -18,6 +19,7 @@ create table if not exists public.profiles (
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
   created_at timestamptz not null default now()
 );
+alter table public.profiles add column if not exists username text not null default '';
 alter table public.profiles enable row level security;
 
 create or replace function public.is_teacher() returns boolean
@@ -36,9 +38,10 @@ language plpgsql security definer set search_path = public as $$
 declare t boolean := lower(new.email) = public.teacher_email()
   and not exists (select 1 from profiles where role = 'teacher');
 begin
-  insert into profiles (id, full_name, school_class, role, status)
+  insert into profiles (id, username, full_name, school_class, role, status)
   values (
     new.id,
+    split_part(lower(new.email), '@', 1),
     coalesce(nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''), split_part(new.email, '@', 1)),
     coalesce(trim(new.raw_user_meta_data ->> 'school_class'), ''),
     case when t then 'teacher' else 'student' end,
@@ -51,6 +54,9 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+update public.profiles p set username = split_part(lower(u.email), '@', 1)
+from auth.users u where u.id = p.id and p.username = '';
 
 -- Dacă profesoara și-a făcut deja contul înainte de rularea scriptului:
 update public.profiles p set role = 'teacher', status = 'approved'

@@ -35,7 +35,7 @@ function AuthForms() {
     <div className="auth-card ex-card">
       <div className="auth-tabs">
         <button className={`chip ${mode === 'login' ? 'active' : ''}`} onClick={() => setMode('login')}>Intră în cont</button>
-        <button className={`chip ${mode === 'register' ? 'active' : ''}`} onClick={() => setMode('register')}>Cont nou</button>
+        <button className={`chip ${mode === 'register' ? 'active' : ''}`} onClick={() => setMode('register')}>Cere acces</button>
       </div>
       {mode === 'login' ? <LoginForm /> : <RegisterForm />}
     </div>
@@ -73,55 +73,53 @@ function LoginForm() {
   );
 }
 
+/** „popescu.ana” → „Popescu Ana” (numele afișat profesoarei). */
+const nameFromLogin = (login: string) =>
+  login.trim().split(/[._-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+
 function RegisterForm() {
-  const [name, setName] = useState('');
-  const [cls, setCls] = useState('');
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [password2, setPassword2] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const clean = login.trim().toLowerCase();
+  const looksLikeName = /^[a-zăâîșțşţ-]+\.[a-zăâîșțşţ.-]+$/.test(clean);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setErr('');
-    if (password !== password2) return setErr('Parolele nu coincid.');
+    if (clean.length < 3) return setErr('Numele de utilizator trebuie să aibă cel puțin 3 caractere.');
+    if (!/^[a-z0-9ăâîșțşţ._-]+$/.test(clean)) return setErr('Folosește doar litere, cifre, punct sau cratimă, fără spații. De exemplu: popescu.ana');
     if (password.length < 6) return setErr('Parola trebuie să aibă cel puțin 6 caractere.');
-    if (login.trim().length < 3) return setErr('Numele de utilizator trebuie să aibă cel puțin 3 caractere.');
+    if (password !== password2) return setErr('Parolele nu coincid.');
     setBusy(true);
     const { error } = await supabase!.auth.signUp({
-      email: loginToEmail(login),
+      email: loginToEmail(clean),
       password,
-      options: { data: { full_name: name.trim(), school_class: cls.trim() } },
+      options: { data: { full_name: nameFromLogin(clean) } },
     });
     if (error) setErr(roError(error));
     setBusy(false);
   };
   return (
     <form className="auth-form" onSubmit={submit}>
-      <h1>Cont nou</h1>
-      <p className="muted small">După înregistrare, profesoara îți aprobă contul. Apoi poți da teste.</p>
+      <h1>Cere acces</h1>
+      <p className="muted small">Alege un nume de utilizator și o parolă. Profesoara îți aprobă cererea, apoi intri oricând cu ele.</p>
       <label className="field">
-        <span className="field-label">Numele și prenumele</span>
-        <input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
-      </label>
-      <label className="field">
-        <span className="field-label">Clasa (ex. 5B)</span>
-        <input className="input" value={cls} onChange={(e) => setCls(e.target.value)} required />
-      </label>
-      <label className="field">
-        <span className="field-label">Nume de utilizator (cu el intri în cont)</span>
-        <input className="input" value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoCapitalize="none" placeholder="ex. ana.popescu" required />
+        <span className="field-label">Nume de utilizator</span>
+        <input className="input" value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="nume.prenume" required />
+        <span className="muted small">{clean && !looksLikeName ? 'Recomandat: numele și prenumele tău, cu punct între ele (ex. popescu.ana), ca profesoara să te recunoască.' : 'De preferat nume.prenume, ex. popescu.ana'}</span>
       </label>
       <label className="field">
         <span className="field-label">Parola (minim 6 caractere)</span>
         <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
       </label>
       <label className="field">
-        <span className="field-label">Scrie parola încă o dată</span>
+        <span className="field-label">Repetă parola</span>
         <input className="input" type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} autoComplete="new-password" required />
       </label>
       {err && <p className="bad">{err}</p>}
-      <button className="btn btn-primary btn-lg" disabled={busy}>{busy ? 'Se creează…' : 'Creează contul'}</button>
+      <button className="btn btn-primary btn-lg" disabled={busy}>{busy ? 'Se trimite…' : 'Cere acces'}</button>
     </form>
   );
 }
@@ -134,7 +132,7 @@ function Dashboard() {
     <div className="account">
       <div className="account-head">
         <div>
-          <div className="ex-num">{p.role === 'teacher' ? 'Profesoară' : `Elev · clasa ${p.school_class || '—'}`}</div>
+          <div className="ex-num">{p.role === 'teacher' ? 'Profesoară' : 'Elev'}</div>
           <h1>{p.full_name}</h1>
           <p className="muted small">Utilizator: <b>{displayLogin(session?.user.email)}</b></p>
         </div>
@@ -143,7 +141,7 @@ function Dashboard() {
 
       {p.status === 'pending' && (
         <div className="test-info">
-          ⏳ <b>Contul tău așteaptă aprobarea profesoarei.</b> Până atunci poți citi teoria și te poți antrena la exerciții.
+          ⏳ <b>Cererea ta de acces a fost trimisă și așteaptă aprobarea profesoarei.</b> Până atunci poți citi teoria și te poți antrena la exerciții.
           <div className="row-buttons">
             <button className="btn btn-soft" disabled={checking} onClick={async () => { setChecking(true); await refreshProfile(); setChecking(false); }}>
               {checking ? 'Verific…' : 'Verifică din nou'}
