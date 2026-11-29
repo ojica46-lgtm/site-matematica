@@ -10,6 +10,7 @@ h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family
   --primary: #1f4fd1; --primary2: #1f4fd1; --primary-soft: #e6edff; --accent: #1f4fd1;
   --margin-red: #e2574c;
   --grid: #dde5f6; --card-line: #b9c6e6; --ink-shadow: #10307f; --topbar-bg: #ffffffee;
+  --ink: #1b2440; --hl: #ffd23f; --hero-band: #fff4c2b3; --c1: #ffe1e6; --c2: #d4f5f1; --c3: #fff1c2; --c4: #e5e0ff; --cta: #ff5d73; --cta-text: #1b2440;
   --shadow: 3px 3px 0 #d4dcf0; --shadow-lg: 5px 5px 0 #c3cde8;
   --radius: 6px;
   --font-head: 'Kalam', 'Comic Sans MS', cursive;
@@ -23,6 +24,7 @@ h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family
   --margin-red: #ff7a6e;
   --ok: #4ade80; --ok-soft: #13361f; --bad: #f87171; --bad-soft: #3d1717; --warn: #fbbf24; --warn-soft: #3a2c0c;
   --grid: #1d2843; --card-line: #3a4a78; --ink-shadow: #0a1124; --topbar-bg: #121a2eee;
+  --ink: #8fa2d8; --hl: #c9a21c; --hero-band: #2a2a1c99; --c1: #3a2230; --c2: #173a37; --c3: #3a3418; --c4: #2a2650; --cta: #ff7a8a; --cta-text: #121a2e;
   --shadow: 3px 3px 0 #0a1124; --shadow-lg: 5px 5px 0 #0a1124;
   color-scheme: dark;
   }
@@ -34,6 +36,7 @@ h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family
   --margin-red: #ff7a6e;
   --ok: #4ade80; --ok-soft: #13361f; --bad: #f87171; --bad-soft: #3d1717; --warn: #fbbf24; --warn-soft: #3a2c0c;
   --grid: #1d2843; --card-line: #3a4a78; --ink-shadow: #0a1124; --topbar-bg: #121a2eee;
+  --ink: #8fa2d8; --hl: #c9a21c; --hero-band: #2a2a1c99; --c1: #3a2230; --c2: #173a37; --c3: #3a3418; --c4: #2a2650; --cta: #ff7a8a; --cta-text: #121a2e;
   --shadow: 3px 3px 0 #0a1124; --shadow-lg: 5px 5px 0 #0a1124;
   color-scheme: dark;
 }
@@ -45,15 +48,25 @@ h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family
   background-size: 22px 22px, 22px 22px;
   background-attachment: fixed;
 }
-[data-design='caiet'] .hero { background: none; }
-[data-design='caiet'] .grad-text { background: none; color: var(--margin-red); text-decoration: underline wavy var(--margin-red); text-underline-offset: 6px; }
-[data-design='caiet'] .btn-primary, [data-design='caiet'] .brand-logo { background: var(--primary); box-shadow: 3px 3px 0 var(--ink-shadow); }
-[data-design='caiet'] .grade-card, [data-design='caiet'] .chapter, [data-design='caiet'] .box, [data-design='caiet'] .profile-card { border: 1.5px solid var(--card-line); }
+[data-design='caiet'] .hero { background: var(--hero-band); border-bottom: 2.5px solid var(--ink); }
+[data-design='caiet'] .grad-text { background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%); color: inherit; -webkit-background-clip: border-box; background-clip: border-box; padding: 0 4px; }
+[data-design='caiet'] .brand-logo { background: var(--primary); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+[data-design='caiet'] .btn-primary { background: var(--cta); color: var(--cta-text); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+[data-design='caiet'] .btn-primary:hover:not(:disabled) { box-shadow: 6px 6px 0 var(--ink); transform: translate(-1px, -1px); }
+[data-design='caiet'] .continue { animation: none; }
+[data-design='caiet'] .grade-card, [data-design='caiet'] .chapter, [data-design='caiet'] .box, [data-design='caiet'] .profile-card, [data-design='caiet'] .feature { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+[data-design='caiet'] .pill, [data-design='caiet'] .icon-btn, [data-design='caiet'] .chip { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+[data-design='caiet'] .chip.active { background: var(--primary); color: #fff; }
+[data-design='caiet'] .grade-grid .grade-card:nth-child(4n+1) { background: var(--c1); }
+[data-design='caiet'] .grade-grid .grade-card:nth-child(4n+2) { background: var(--c2); }
+[data-design='caiet'] .grade-grid .grade-card:nth-child(4n+3) { background: var(--c3); }
+[data-design='caiet'] .grade-grid .grade-card:nth-child(4n+4) { background: var(--c4); }
 [data-design='caiet'] .grade-card:nth-child(odd) { transform: rotate(-1.2deg); }
 [data-design='caiet'] .grade-card:nth-child(even) { transform: rotate(1deg); }
-[data-design='caiet'] .grade-card:hover { transform: rotate(0) translateY(-3px); }
-[data-design='caiet'] .topbar { background: var(--topbar-bg); }
-[data-design='caiet'] .floaters span { color: var(--primary); font-family: var(--font-head); opacity: 0.16; }
+[data-design='caiet'] .grade-card:hover { transform: rotate(0) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+[data-design='caiet'] .grade-card.selected { outline: 3px solid var(--primary); outline-offset: 2px; }
+[data-design='caiet'] .topbar { background: var(--topbar-bg); border-bottom: 2.5px solid var(--ink); }
+[data-design='caiet'] .floaters span { color: var(--ink); font-family: var(--font-head); opacity: 0.16; }
 [data-design='caiet'] h1, [data-design='caiet'] h2 { font-weight: 700; }
 
 /* ================= 2. TABLĂ (tabla verde cu cretă) ================= */
