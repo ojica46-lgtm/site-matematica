@@ -11,4 +11,4 @@ export const SITE = {
 export const AUTH_ENABLED = false;
 
 /** Butonul de alegere a designului (temporar, cât alegem varianta). */
-export const DESIGN_PICKER = true;
+export const DESIGN_PICKER = false;

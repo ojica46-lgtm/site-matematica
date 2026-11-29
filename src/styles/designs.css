@@ -9,28 +9,50 @@ h1, h2, h3, .brand-name, .grade-roman, .profile-short, .hero-title { font-family
   --text: #1b2440; --muted: #5b6585; --line: #d4dcf0;
   --primary: #1f4fd1; --primary2: #1f4fd1; --primary-soft: #e6edff; --accent: #1f4fd1;
   --margin-red: #e2574c;
+  --grid: #dde5f6; --card-line: #b9c6e6; --ink-shadow: #10307f; --topbar-bg: #ffffffee;
   --shadow: 3px 3px 0 #d4dcf0; --shadow-lg: 5px 5px 0 #c3cde8;
   --radius: 6px;
   --font-head: 'Kalam', 'Comic Sans MS', cursive;
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root[data-design='caiet']:not([data-theme='light']) {
+  --bg: #121a2e; --bg2: #172036; --surface: #1a2440; --surface2: #222d4d;
+  --text: #e8edff; --muted: #a3afd0; --line: #2f3c63;
+  --primary: #7ea2ff; --primary2: #7ea2ff; --primary-soft: #26335c; --accent: #7ea2ff;
+  --margin-red: #ff7a6e;
+  --ok: #4ade80; --ok-soft: #13361f; --bad: #f87171; --bad-soft: #3d1717; --warn: #fbbf24; --warn-soft: #3a2c0c;
+  --grid: #1d2843; --card-line: #3a4a78; --ink-shadow: #0a1124; --topbar-bg: #121a2eee;
+  --shadow: 3px 3px 0 #0a1124; --shadow-lg: 5px 5px 0 #0a1124;
+  color-scheme: dark;
+  }
+}
+:root[data-design='caiet'][data-theme='dark'] {
+  --bg: #121a2e; --bg2: #172036; --surface: #1a2440; --surface2: #222d4d;
+  --text: #e8edff; --muted: #a3afd0; --line: #2f3c63;
+  --primary: #7ea2ff; --primary2: #7ea2ff; --primary-soft: #26335c; --accent: #7ea2ff;
+  --margin-red: #ff7a6e;
+  --ok: #4ade80; --ok-soft: #13361f; --bad: #f87171; --bad-soft: #3d1717; --warn: #fbbf24; --warn-soft: #3a2c0c;
+  --grid: #1d2843; --card-line: #3a4a78; --ink-shadow: #0a1124; --topbar-bg: #121a2eee;
+  --shadow: 3px 3px 0 #0a1124; --shadow-lg: 5px 5px 0 #0a1124;
+  color-scheme: dark;
+}
 [data-design='caiet'] body {
   background-color: var(--bg);
   background-image:
-    linear-gradient(to right, transparent 34px, var(--margin-red) 34px, var(--margin-red) 36px, transparent 36px),
-    linear-gradient(#dde5f6 1px, transparent 1px),
-    linear-gradient(90deg, #dde5f6 1px, transparent 1px);
-  background-size: 100% 100%, 22px 22px, 22px 22px;
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px, 22px 22px;
   background-attachment: fixed;
 }
 [data-design='caiet'] .hero { background: none; }
 [data-design='caiet'] .grad-text { background: none; color: var(--margin-red); text-decoration: underline wavy var(--margin-red); text-underline-offset: 6px; }
-[data-design='caiet'] .btn-primary, [data-design='caiet'] .brand-logo { background: var(--primary); box-shadow: 3px 3px 0 #10307f; }
-[data-design='caiet'] .grade-card, [data-design='caiet'] .chapter, [data-design='caiet'] .box, [data-design='caiet'] .profile-card { border: 1.5px solid #b9c6e6; }
+[data-design='caiet'] .btn-primary, [data-design='caiet'] .brand-logo { background: var(--primary); box-shadow: 3px 3px 0 var(--ink-shadow); }
+[data-design='caiet'] .grade-card, [data-design='caiet'] .chapter, [data-design='caiet'] .box, [data-design='caiet'] .profile-card { border: 1.5px solid var(--card-line); }
 [data-design='caiet'] .grade-card:nth-child(odd) { transform: rotate(-1.2deg); }
 [data-design='caiet'] .grade-card:nth-child(even) { transform: rotate(1deg); }
 [data-design='caiet'] .grade-card:hover { transform: rotate(0) translateY(-3px); }
-[data-design='caiet'] .topbar { background: #ffffffee; }
+[data-design='caiet'] .topbar { background: var(--topbar-bg); }
 [data-design='caiet'] .floaters span { color: var(--primary); font-family: var(--font-head); opacity: 0.16; }
 [data-design='caiet'] h1, [data-design='caiet'] h2 { font-weight: 700; }
 

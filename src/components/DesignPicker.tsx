@@ -1,3 +1,4 @@
+import { DESIGN_PICKER } from '../config';
 import { useEffect, useState } from 'react';
 
 export const DESIGNS = [
@@ -11,10 +12,10 @@ export const DESIGNS = [
 const KEY = 'mate.design';
 
 export function applyStoredDesign() {
-  let d = '';
+  let d = 'caiet';
   try {
     const q = new URLSearchParams(window.location.search).get('design');
-    d = q ?? localStorage.getItem(KEY) ?? '';
+    if (DESIGN_PICKER) d = q ?? localStorage.getItem(KEY) ?? 'caiet';
   } catch { /* ignore */ }
   setDesign(d);
 }
