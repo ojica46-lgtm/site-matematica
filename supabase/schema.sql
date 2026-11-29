@@ -2,10 +2,10 @@
 -- Se rulează o singură dată în Supabase: SQL Editor → New query → lipește tot → Run.
 -- Poate fi rulat din nou fără probleme (este idempotent).
 
--- ⚠️ Adresa (sau numele de utilizator) cu care își face cont profesoara.
+-- Contul profesoarei: numele de utilizator brim.alexandra (se face din formularul „Cere acces”).
 -- Numele de utilizator fără „@” devin automat <nume>@elevi.matecuprofbrim.ro.
 create or replace function public.teacher_email() returns text
-language sql immutable as $$ select lower('PROFESOARA@EXEMPLU.RO') $$;
+language sql immutable as $$ select lower('brim.alexandra@elevi.matecuprofbrim.ro') $$;
 
 create extension if not exists pgcrypto with schema extensions;
 
