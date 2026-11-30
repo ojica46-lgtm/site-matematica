@@ -24,7 +24,7 @@ export function AccountPage() {
   if (!ready) return <div className="container narrow page-pad"><p className="muted">Se încarcă…</p></div>;
   return (
     <div className="container narrow page-pad">
-      {!session ? <AuthForms /> : !profile ? <p className="muted">Se încarcă profilul…</p> : <Dashboard />}
+      {!session ? <AuthForms /> : !profile ? <NoProfile /> : <Dashboard />}
     </div>
   );
 }
@@ -239,6 +239,20 @@ function ChangePassword() {
           </div>
         </form>
       )}
+    </div>
+  );
+}
+
+function NoProfile() {
+  const { profileLoading, refreshProfile, signOut } = useAuth();
+  if (profileLoading) return <p className="muted">Se încarcă profilul…</p>;
+  return (
+    <div className="test-info">
+      Contul există, dar profilul lui nu a fost găsit pe server. Dacă tocmai s-a configurat site-ul, încearcă din nou peste un minut.
+      <div className="row-buttons">
+        <button className="btn btn-soft" onClick={refreshProfile}>Încearcă din nou</button>
+        <button className="btn btn-ghost" onClick={signOut}>Ieși din cont</button>
+      </div>
     </div>
   );
 }

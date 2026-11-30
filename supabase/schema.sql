@@ -55,6 +55,14 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Conturi create înainte de rularea scriptului: le facem profilul acum.
+insert into public.profiles (id, username, full_name, role, status)
+select u.id, split_part(lower(u.email), '@', 1),
+       coalesce(nullif(trim(u.raw_user_meta_data ->> 'full_name'), ''), split_part(u.email, '@', 1)),
+       'student', 'pending'
+from auth.users u
+where not exists (select 1 from public.profiles p where p.id = u.id);
+
 update public.profiles p set username = split_part(lower(u.email), '@', 1)
 from auth.users u where u.id = p.id and p.username = '';
 
