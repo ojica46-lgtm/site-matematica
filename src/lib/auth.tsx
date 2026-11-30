@@ -61,7 +61,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     profileError,
     refreshProfile: () => loadProfile(session),
     signOut: async () => {
-      await supabase?.auth.signOut();
+      // „local”: iese din cont pe acest dispozitiv chiar dacă serverul nu răspunde
+      try {
+        await supabase?.auth.signOut({ scope: 'local' });
+      } catch {
+        /* ignorăm: curățăm oricum mai jos */
+      }
+      try {
+        Object.keys(localStorage).filter((k) => k.startsWith('mate.auth')).forEach((k) => localStorage.removeItem(k));
+      } catch {
+        /* fără stocare */
+      }
+      setSession(null);
       setProfile(null);
     },
   };
