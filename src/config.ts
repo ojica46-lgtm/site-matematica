@@ -1,6 +1,6 @@
 // Setări generale ale site-ului.
 export const SITE = {
-  name: 'Mate cu prof. Brim',
+  name: 'Mate cu Brim',
   teacher: 'Brim Alexandra Roxana',
   teacherRole: 'profesoară de matematică',
   tagline: 'Teoria explicată pe înțeles și exerciții generate pe loc, pentru fiecare lecție.',
