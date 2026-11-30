@@ -244,11 +244,12 @@ function ChangePassword() {
 }
 
 function NoProfile() {
-  const { profileLoading, refreshProfile, signOut } = useAuth();
+  const { profileLoading, profileError, refreshProfile, signOut } = useAuth();
   if (profileLoading) return <p className="muted">Se încarcă profilul…</p>;
   return (
     <div className="test-info">
       Contul există, dar profilul lui nu a fost găsit pe server. Dacă tocmai s-a configurat site-ul, încearcă din nou peste un minut.
+      {profileError && <p className="muted small">Detalii: {profileError}</p>}
       <div className="row-buttons">
         <button className="btn btn-soft" onClick={refreshProfile}>Încearcă din nou</button>
         <button className="btn btn-ghost" onClick={signOut}>Ieși din cont</button>

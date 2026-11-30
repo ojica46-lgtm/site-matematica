@@ -7,17 +7,19 @@ type AuthState = {
   session: Session | null;
   profile: Profile | null;
   profileLoading: boolean;
+  profileError: string;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
 };
 
-const Ctx = createContext<AuthState>({ ready: true, session: null, profile: null, profileLoading: false, refreshProfile: async () => {}, signOut: async () => {} });
+const Ctx = createContext<AuthState>({ ready: true, session: null, profile: null, profileLoading: false, profileError: '', refreshProfile: async () => {}, signOut: async () => {} });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!supabase);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [profileError, setProfileError] = useState('');
 
   const loadProfile = useCallback(async (s: Session | null) => {
     if (!supabase || !s) {
@@ -25,7 +27,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     setProfileLoading(true);
-    const { data } = await supabase.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
+    const { data, error } = await supabase.from('profiles').select('*').eq('id', s.user.id).maybeSingle();
+    setProfileError(error ? `${error.code ?? ''} ${error.message}`.trim() : '');
     setProfile((data as Profile) ?? null);
     setProfileLoading(false);
   }, []);
@@ -55,6 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     profile,
     profileLoading,
+    profileError,
     refreshProfile: () => loadProfile(session),
     signOut: async () => {
       await supabase?.auth.signOut();

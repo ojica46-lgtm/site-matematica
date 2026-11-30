@@ -217,3 +217,10 @@ revoke all on function public.finish_test(uuid, text[]) from public, anon;
 grant execute on function public.finish_test(uuid, text[]) to authenticated;
 revoke all on function public.teacher_set_password(uuid, text) from public, anon;
 grant execute on function public.teacher_set_password(uuid, text) to authenticated;
+
+-- ───────────── Permisiuni explicite ─────────────
+-- Proiectele Supabase noi nu mai dau automat acces la tabelele noi. Regulile de mai sus (RLS) decid ce vede fiecare.
+grant usage on schema public to anon, authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.tests to authenticated;
+grant execute on function public.is_teacher(), public.is_approved(), public.can_upload_photo(text), public.photo_in_open_test(text) to authenticated;
